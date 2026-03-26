@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Login | HospitalCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* SAME CSS (NO CHANGE) */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+background: #ffffff;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+.navbar{
+background: linear-gradient(90deg,#0f766e,#14b8a6);
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo a{
+text-decoration:none;
+color:white;
+font-size:22px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.logo span{
+color:#facc15;
+}
+
+.container{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.login-box{
+background: #ffffff;
+padding:40px 30px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.12);
+text-align:center;
+width:100%;
+max-width:350px;
+animation:fadeInUp 0.8s ease;
+}
+
+.login-box h2{
+margin-bottom:20px;
+color:#0f766e;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:14px;
+transition:0.3s;
+}
+
+input:focus{
+border-color:#00bcd4;
+box-shadow:0 0 6px rgba(0,188,212,0.3);
+outline:none;
+}
+
+button{
+width:100%;
+background: linear-gradient(135deg,#14b8a6,#22c55e);
+color:white;
+border:none;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+font-weight:600;
+transition:0.3s;
+margin-top:10px;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 18px rgba(0,0,0,0.2);
+}
+
+button:active{
+transform:scale(0.97);
+}
+
+@keyframes fadeInUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:500px){
+.navbar{
+flex-direction:column;
+gap:10px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <a href="/">
+            <i class="fa-solid fa-user-doctor"></i>
+            Hospital<span>Care</span>
+        </a>
+    </div>
+</div>
+
+<!-- LOGIN -->
+<div class="container">
+
+    <div class="login-box">
+
+        <h2>Doctor Login</h2>
+
+        <!-- ERROR MESSAGE -->
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/doctor_login">
+            <input type="email" name="email" placeholder="Doctor Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">🩺 Login</button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

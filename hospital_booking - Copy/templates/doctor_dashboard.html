@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<!-- Top Header -->
+<header>
+    <h2>🩺 Doctor Panel</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/doctor_logout" class="logout-btn">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3>Doctor Panel</h3>
+
+        <ul>
+            <li><a href="/doctor_dashboard">Dashboard</a></li>
+            <li><a href="/doctor_appointments">My Appointments</a></li>
+           <li><a href="#" onclick="confirmLogout()" class="side-logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+
+        <h2>Welcome {{ session['doctor_name'] }} 👋</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total My Appointments</h3>
+                <p>{{ total_appointments }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <p>{{ pending }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <p>{{ completed }}</p>
+            </div>
+
+
+
+
+            
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+function confirmLogout() {
+    let confirmAction = confirm("Are you sure you want to logout?");
+    
+    if (confirmAction) {
+        window.location.href = "/doctor_logout";
+    }
+}
+</script>
+
+
+
+
+</body>
+</html>

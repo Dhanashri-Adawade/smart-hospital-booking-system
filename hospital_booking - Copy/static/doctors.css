@@ -1,0 +1,203 @@
+:root {
+    --primary: #1a73e8;
+    --secondary: #34a853;
+    --dark: #202124;
+    --light-bg: #f8f9fa;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
+    margin: 0;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo span { color: var(--dark); }
+
+.nav-item {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    background: #eef4ff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.nav-item:hover { 
+    background: var(--primary); 
+    color: white; 
+}
+
+/* Hero Section */
+.hero-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-section h1 { 
+    font-size: 2.2rem; 
+    margin-bottom: 8px; 
+    color: var(--dark);
+}
+
+.hero-section p {
+    color: #5f6368;
+    margin-bottom: 15px;
+}
+
+.underline {
+    width: 50px;
+    height: 4px;
+    background: var(--primary);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Grid Layout */
+.doctor-wrapper { 
+    padding: 0 8% 60px 8%; 
+}
+
+.doctor-grid {
+    display: grid;
+    /* Responsive columns that adapt to screen width */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+    gap: 25px;
+}
+
+/* Professional Card Design */
+.doctor-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s forwards ease-out;
+    
+    /* Flexbox keeps the button at the bottom */
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensures all cards in a row are equal height */
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.image-container {
+    height: 180px; /* Reduced height to keep button visible on screen */
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.doctor-card:hover img { 
+    transform: scale(1.08); 
+}
+
+/* Card Content Styling */
+.card-content {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Pushes the button to the bottom */
+}
+
+.card-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.specialty-tag {
+    background: #e8f0fe;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    margin: 0 auto 15px auto;
+    width: fit-content;
+}
+
+.info-row {
+    color: #5f6368;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-row i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+/* Professional Button */
+.book-link {
+    display: block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    
+    /* Critical Fix: Pushes button to the very bottom of the card content */
+    margin-top: auto; 
+}
+
+.book-link:hover {
+    background: #1557b0;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .hero-section h1 { font-size: 1.8rem; }
+    .doctor-wrapper { padding: 0 5% 40px 5%; }
+    .image-container { height: 160px; }
+}
+
+

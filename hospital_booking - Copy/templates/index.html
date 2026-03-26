@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Appointment System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+   
+
+    <nav>
+    <div class="logo"> HospitalCare</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        
+        <li class="dropdown">
+            <a href="/about" class="dropbtn">About Us</a>
+            <div class="dropdown-content">
+                <a href="/about#overview">Overview</a>
+                <a href="/about#leadership">Leadership</a>
+                <a href="/about#awards">Awards & Accolades</a>
+                <a href="/about#infrastructure">Infrastructure</a>
+            </div>
+        </li>
+
+        <!-- NEW LOGIN DROPDOWN -->
+        <li class="dropdown">
+            <a href="#" class="admin-btn">Login</a>
+            <div class="dropdown-content">
+                <a href="/admin_login">Admin Login</a>
+                <a href="/doctor_login">Doctor Login</a>
+            </div>
+        </li>
+
+    </ul>
+</nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">Your Health, Our Priority</h1>
+            <p class="fade-in-delay">Book appointments easily and quickly with trusted doctors.</p>
+
+            <a href="/doctors">
+                <button class="book-btn">Book Appointment</button>
+            </a>
+        </div>
+    </div>
+
+<section id="about" class="about-section">
+    <div class="about-card fade-in">
+        <div class="about-header">
+            
+            <div class="underline"></div>
+        </div>
+        
+        
+
+        
+        
+    </div>
+</section>
+
+</body>
+</html>

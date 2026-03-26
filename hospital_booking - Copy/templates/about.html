@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overview - HospitalCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">HospitalCare</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+    </ul>
+</nav>
+
+<!-- Tabs -->
+<div class="tabs">
+    <a href="/about" class="tab active">Overview</a>
+    <a href="/about/leadership" class="tab">Leadership</a>
+    <a href="/about/awards" class="tab">Awards</a>
+    <a href="/about/infrastructure" class="tab">Infrastructure</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to HospitalCare</h1>
+        <p>Delivering Quality Healthcare with Compassion and Trust</p>
+        
+    </div>
+</section>
+
+<!-- Image Section -->
+<section class="image-section">
+    <img src="{{ url_for('static', filename='images/Hospital_image.png') }}" alt="Hospital Image">
+</section>
+
+<!-- Overview -->
+<section class="section">
+    <h2>Quality Care for End-to-End Treatment</h2>
+    <p>
+        At HospitalCare, we provide complete healthcare solutions from diagnosis to recovery.
+        Our advanced medical technology, expert doctors, and patient-centered approach ensure
+        a seamless treatment journey with comfort, safety, and trust.
+    </p>
+</section>
+
+<!-- Mission & Vision Cards -->
+<section class="card-container">
+
+    <div class="card">
+        <h2>Our Mission</h2>
+        <p>
+            To deliver high-quality, affordable healthcare with compassion. We focus on
+            innovation, patient satisfaction, and continuous improvement.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Our Vision</h2>
+        <p>
+            To become a trusted leader in healthcare by providing advanced treatments,
+            exceptional patient care, and medical excellence.
+        </p>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 HospitalCare | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

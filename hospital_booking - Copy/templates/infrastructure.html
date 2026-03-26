@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Infrastructure - HospitalCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">HospitalCare</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+    </ul>
+</nav>
+
+<!-- Tabs -->
+<div class="tabs">
+    <a href="/about" class="tab">Overview</a>
+    <a href="/about/leadership" class="tab">Leadership</a>
+    <a href="/about/awards" class="tab">Awards</a>
+    <a href="/about/infrastructure" class="tab active">Infrastructure</a>
+</div>
+
+<!-- Header -->
+<section class="hero">
+    <h1>Our Infrastructure</h1>
+    <p>Advanced facilities designed for world-class healthcare services</p>
+</section>
+
+<!-- Infrastructure Cards -->
+<section class="card-container">
+
+    <div class="card infra-card">
+        <div class="icon">🏥</div>
+        <h2>Modern ICU</h2>
+        <p>Equipped with advanced life-support systems and 24/7 monitoring.</p>
+    </div>
+
+    <div class="card infra-card">
+        <div class="icon">🧪</div>
+        <h2>Diagnostic Labs</h2>
+        <p>High-precision laboratories for accurate and fast test results.</p>
+    </div>
+
+    <div class="card infra-card">
+        <div class="icon">🛏️</div>
+        <h2>Patient Rooms</h2>
+        <p>Comfortable and hygienic rooms ensuring patient safety and recovery.</p>
+    </div>
+
+    <div class="card infra-card">
+        <div class="icon">🚑</div>
+        <h2>Emergency Services</h2>
+        <p>24/7 emergency care with fully equipped ambulances and trauma units.</p>
+    </div>
+
+</section>
+
+<!-- Optional Image Gallery -->
+<section class="gallery">
+
+    <img src="{{ url_for('static', filename='images/Hospital_image.png') }}" alt="Hospital">
+    <img src="{{ url_for('static', filename='images/hospital2.jpg') }}" alt="Hospital">
+    <img src="{{ url_for('static', filename='images/hospital3.webp') }}" alt="Hospital">
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 HospitalCare | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

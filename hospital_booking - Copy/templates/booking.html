@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment | HospitalCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='booking.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+ 
+<nav class="navbar">
+    <div class="logo">
+        <i class="fa-solid fa-hospital-user"></i> 
+        Hospital<span>Care</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}" class="nav-item">Home</a></li>
+        <li><a href="{{ url_for('doctors') }}" class="nav-item">Back to Doctors</a></li>
+    </ul>
+</nav>
+
+
+    
+
+    <div class="booking-wrapper">
+        <div class="form-container">
+
+            <h2>Book Your Appointment</h2>
+            <p class="subtitle">Confirm your slot with secure payment</p>
+
+            <form id="appointmentForm" action="/save_booking" method="POST">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                   
+<input type="text" name="full_name" id="fullName" 
+       pattern="^[A-Za-z\s]+$" 
+       title="Please enter only alphabets and spaces." required>
+
+
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Assigned Doctor</label>
+                    <input type="text" name="doctor" value="{{ selected_doctor }}" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" id="datePicker" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Time</label>
+                    <input type="time" name="time" required>
+                </div>
+
+                <div class="amount-box">
+                    Consultation Fee: <span>₹100</span>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    💳 Book & Pay
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+    // Prevent Past Dates
+    const dateInput = document.getElementById('datePicker');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    // Form Validation
+    document.getElementById('appointmentForm').onsubmit = function(e) {
+        const fullName = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        
+        // Patterns
+        const namePattern = /^[A-Za-z\s]+$/; // Only letters and spaces
+        const phonePattern = /^\d{10}$/;      // Exactly 10 digits
+
+        // 1. Check Name
+        if (!namePattern.test(fullName)) {
+            alert("Error: Full Name can only contain alphabets and spaces!");
+            e.preventDefault(); // Stop form from submitting
+            return false;
+        }
+
+        // 2. Check Phone
+        if (!phonePattern.test(phone)) {
+            alert("Please enter a valid 10-digit phone number.");
+            e.preventDefault();
+            return false;
+        }
+    };
+</script>
+
+
+</body>
+</html>

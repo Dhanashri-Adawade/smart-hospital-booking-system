@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Manage Doctors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <style>
+        .add-doctor-form {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            margin: 20px auto;
+            max-width: 500px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .add-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: #218838;
+        }
+
+        .delete-btn {
+            color: red;
+            font-size: 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            color: darkred;
+            transform: scale(1.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #007bff;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .doctor-banner img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(85%);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🏥 Smart Hospital Admin Dashboard</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <aside class="sidebar">
+        <h3>Admin Panel</h3>
+        <ul>
+            <li><a href="/admin_dashboard">Dashboard</a></li>
+            <li><a href="/manage_doctors">Doctors</a></li>
+            <li><a href="/admin_appointments">Appointments</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="dashboard">
+
+        <div class="doctor-banner">
+            <img src="{{ url_for('static', filename='images/doctor.jpg') }}" alt="Doctors Group">
+        </div>
+
+        <!-- ADD BUTTON -->
+        <button onclick="toggleForm()" class="add-btn">+ Add Doctor</button>
+
+        <!-- FORM -->
+        <div class="add-doctor-form" id="doctorForm" style="display: none;">
+            <h3>Add New Doctor</h3>
+
+            <form action="/add_doctor" method="POST" class="form-group">
+
+                <label>Doctor Name</label>
+                <select name="name" required>
+                    <option value="" disabled selected>Select Doctor Name...</option>
+                    <option value="Dr. Amit Sharma">Dr. Amit Sharma</option>
+                    <option value="Dr. Priya Mehta">Dr. Priya Mehta</option>
+                    <option value="Dr. Rahul Patil">Dr. Rahul Patil</option>
+                    <option value="Dr. Sneha Kulkarni">Dr. Sneha Kulkarni</option>
+                    <option value="Dr. Arjun Desai">Dr. Arjun Desai</option>
+                </select>
+
+                <label>Specialization</label>
+                <select name="specialization" required>
+                    <option value="" disabled selected>Choose Specialization...</option>
+                    <option value="Cardiologist">Cardiologist</option>
+                    <option value="Dentist">Dentist</option>
+                    <option value="Dermatologist">Dermatologist</option>
+                    <option value="Neurologist">Neurologist</option>
+                    <option value="Orthopedic">Orthopedic</option>
+                    <option value="Pediatrician">Pediatrician</option>
+                    <option value="Psychiatrist">Psychiatrist</option>
+                    <option value="Psychologist">Psychologist</option>
+                    <option value="Surgeon">Surgeon</option>
+                    <option value="Urologist">Urologist</option>
+                </select>
+
+                <label>Experience (Years)</label>
+                <input type="number" name="experience" placeholder="Enter experience" required>
+
+                <label>Rating (Out of 5)</label>
+                <input type="number" step="0.1" name="rating" placeholder="e.g. 4.5" required>
+
+                <label>Tag Line</label>
+                <input type="text" name="tag_line" placeholder="e.g. Trusted by 500+ patients" required>
+
+                <label>Email (Login)</label>
+                <input type="email" name="email" placeholder="Enter email" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+
+                <label>Shift / Timing</label>
+                <input type="text" name="available_time" placeholder="e.g. 9AM - 5PM" required>
+
+                <button type="submit" class="add-btn">Add Doctor</button>
+
+            </form>
+        </div>
+
+        <!-- TABLE -->
+       <table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Experience</th>
+            <th>Email</th>
+            <th>Shift</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+            <td>{{ d[4] }}</td> <!-- experience -->
+            <td>{{ d[5] }}</td> <!-- email -->
+            <td>{{ d[3] }}</td> <!-- shift -->
+            <td>
+                <a href="/delete_doctor/{{ d[0] }}"
+                   onclick="return confirm('Remove this doctor?')"
+                   class="delete-btn">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+    </main>
+</div>
+
+<script>
+function toggleForm() {
+    var form = document.getElementById("doctorForm");
+    form.style.display = (form.style.display === "none") ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

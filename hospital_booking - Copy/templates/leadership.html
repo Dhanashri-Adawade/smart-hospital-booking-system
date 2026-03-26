@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leadership - HospitalCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">HospitalCare</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+    </ul>
+</nav>
+
+<!-- Tabs -->
+<div class="tabs">
+    <a href="/about" class="tab">Overview</a>
+    <a href="/about/leadership" class="tab active">Leadership</a>
+    <a href="/about/awards" class="tab">Awards</a>
+    <a href="/about/infrastructure" class="tab">Infrastructure</a>
+</div>
+
+<!-- Header Section -->
+<section class="hero">
+    <h1>Our Leadership</h1>
+    <p>Meet the experts leading HospitalCare towards excellence</p>
+</section>
+
+<!-- Leadership Cards -->
+<section class="card-container">
+
+    <div class="card leader-card">
+        <img src="{{ url_for('static', filename='images/doctor1.jpg') }}" alt="Doctor">
+        <h2>Dr. Amit Sharma</h2>
+        <h4>Chief Medical Officer</h4>
+        <p>Leading medical excellence with over 20 years of experience in healthcare management.</p>
+    </div>
+
+    <div class="card leader-card">
+        <img src="{{ url_for('static', filename='images/doctor2.jpg') }}" alt="Doctor">
+        <h2>Dr. Priya Mehta</h2>
+        <h4>Head of Surgery</h4>
+        <p>Expert surgeon ensuring high-quality surgical procedures and patient safety.</p>
+    </div>
+
+    <div class="card leader-card">
+        <img src="{{ url_for('static', filename='images/doctor3.jpg') }}" alt="Doctor">
+        <h2>Dr. Raj Verma</h2>
+        <h4>Director of Operations</h4>
+        <p>Managing hospital operations efficiently to provide seamless healthcare services.</p>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 HospitalCare | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

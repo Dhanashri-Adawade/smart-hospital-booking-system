@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment Successful | HospitalCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome (for logo icon) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ==============================
+   GLOBAL
+================================ */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Arial, sans-serif;
+}
+
+body{
+background: linear-gradient(135deg,#e0f7fa,#f1f8ff);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* ==============================
+   NAVBAR
+================================ */
+.navbar{
+background:linear-gradient(90deg,#0f766e,#14b8a6);
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.logo span{
+color:#facc15;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:500;
+padding:6px 14px;
+border-radius:6px;
+transition:0.3s;
+}
+
+.navbar a:hover{
+background:#14b8a6;
+}
+
+/* ==============================
+   CENTER SECTION
+================================ */
+.container{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+}
+
+/* ==============================
+   CARD
+================================ */
+.card{
+background: rgba(255,255,255,0.95);
+backdrop-filter: blur(10px);
+padding:50px 40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.12);
+max-width:420px;
+width:100%;
+
+/* animation */
+animation:fadeInUp 0.8s ease;
+}
+
+/* SUCCESS ICON */
+.success-icon{
+font-size:60px;
+color:#22c55e;
+margin-bottom:10px;
+animation:pop 0.5s ease;
+}
+
+.success-text{
+font-size:24px;
+color:#16a34a;
+margin-bottom:10px;
+font-weight:600;
+}
+
+.card p{
+color:#555;
+margin-bottom:20px;
+}
+
+/* Appointment ID */
+.appointment{
+font-size:18px;
+margin:20px 0;
+color:#333;
+}
+
+/* ==============================
+   BUTTON
+================================ */
+.download-btn{
+background:linear-gradient(135deg,#14b8a6,#22c55e);
+color:white;
+border:none;
+padding:14px;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+width:100%;
+font-weight:600;
+transition:0.3s;
+}
+
+.download-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ==============================
+   ANIMATIONS
+================================ */
+@keyframes fadeInUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes pop{
+from{
+transform:scale(0.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+@media(max-width:500px){
+.card{
+padding:30px 20px;
+}
+.navbar{
+flex-direction:column;
+gap:10px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <i class="fa-solid fa-hospital-user"></i>
+        Hospital<span>Care</span>
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+    </div>
+</div>
+
+<!-- SUCCESS SECTION -->
+<div class="container">
+
+    <div class="card">
+
+        <div class="success-icon">✅</div>
+
+        <div class="success-text">Payment Successful</div>
+
+        <p>Your appointment has been confirmed successfully.</p>
+
+        <div class="appointment">
+            <b>Appointment ID:</b> {{appointment_id}}
+        </div>
+
+        <a href="/download_receipt/{{appointment_id}}">
+            <button class="download-btn">
+                📄 Download Receipt
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

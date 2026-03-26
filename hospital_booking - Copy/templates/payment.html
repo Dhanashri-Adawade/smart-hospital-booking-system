@@ -1,0 +1,285 @@
+<!-- <h2>Complete Payment</h2>
+
+<p>Appointment Fee: ₹{{ amount/100 }}</p>
+
+<button id="pay-btn">Pay Now</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+"key": "{{ razorpay_key }}",
+"amount": "{{ amount }}",
+"currency": "INR",
+"name": "HospitalCare",
+"description": "Doctor Appointment Payment",
+"order_id": "{{ order_id }}",
+
+"handler": function (response){
+
+alert("Payment Successful!");
+
+window.location.href="/payment_success/{{ appointment[0] }}";
+
+}
+
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('pay-btn').onclick = function(e){
+rzp.open();
+e.preventDefault();
+}
+
+</script> -->
+
+
+<!-- ```html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appointment Payment | HospitalCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome (for logo icon) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ==============================
+   GLOBAL
+================================ */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#e0f7fa,#f1f8ff);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* ==============================
+   NAVBAR
+================================ */
+.navbar{
+background:linear-gradient(90deg,#0f766e,#14b8a6);
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.logo span{
+color:#facc15;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:500;
+margin-left:20px;
+padding:6px 14px;
+border-radius:6px;
+transition:0.3s;
+}
+
+.navbar a:hover{
+background:#14b8a6;
+}
+
+/* ==============================
+   CENTER
+================================ */
+.container{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+/* ==============================
+   PAYMENT CARD
+================================ */
+.payment-card{
+background:white;
+padding:40px;
+width:100%;
+max-width:380px;
+border-radius:18px;
+box-shadow:0 15px 35px rgba(0,0,0,0.1);
+text-align:center;
+
+/* animation */
+animation:fadeIn 0.8s ease;
+}
+
+.payment-card h2{
+margin-bottom:20px;
+color:#0f766e;
+}
+
+.payment-card p{
+font-size:18px;
+margin-bottom:30px;
+color:#444;
+}
+
+/* ==============================
+   PAY BUTTON
+================================ */
+.pay-btn{
+background:linear-gradient(135deg,#14b8a6,#22c55e);
+color:white;
+border:none;
+padding:14px;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+width:100%;
+font-weight:600;
+letter-spacing:0.5px;
+transition:0.3s;
+}
+
+.pay-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.pay-btn:active{
+transform:scale(0.97);
+}
+
+/* ==============================
+   BACK BUTTON
+================================ */
+.back-btn{
+margin-top:15px;
+display:inline-block;
+text-decoration:none;
+color:#0f766e;
+font-weight:500;
+}
+
+.back-btn:hover{
+text-decoration:underline;
+}
+
+/* ==============================
+   ANIMATION
+================================ */
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+@media(max-width:500px){
+.payment-card{
+padding:25px;
+}
+.navbar{
+flex-direction:column;
+gap:10px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-hospital-user"></i>
+        Hospital<span>Care</span>
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+    </div>
+
+</div>
+
+<!-- PAYMENT SECTION -->
+<div class="container">
+
+    <div class="payment-card">
+
+        <h2>Complete Payment</h2>
+
+        <!-- FIXED AMOUNT -->
+        <p>Appointment Fee: <strong>₹100</strong></p>
+
+        <button id="pay-btn" class="pay-btn">
+            💳 Pay Now
+        </button>
+
+        <!-- FIXED BACK BUTTON -->
+        <a href="javascript:history.back()" class="back-btn">
+            ← Back to Form
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ amount }}",  // should be 10000 in backend
+    "currency": "INR",
+    "name": "HospitalCare",
+    "description": "Doctor Appointment Payment",
+    "order_id": "{{ order_id }}",
+
+    "handler": function (response){
+        alert("Payment Successful!");
+        window.location.href="/payment_success/{{ appointment[0] }}";
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('pay-btn').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+
+</script>
+
+</body>
+</html>

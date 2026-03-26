@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<!-- Top Header -->
+<header>
+    <h2>🏥 Smart Hospital Admin Dashboard</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin_login" class="login-btn">Back to Login</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3>Admin Panel</h3>
+
+        <ul>
+            <li><a href="/admin_dashboard">Dashboard</a></li>
+            <li><a href="/manage_doctors">Doctors</a></li>
+            <li><a href="/admin_appointments">Appointments</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+
+        <h2>Welcome Admin 👋</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Doctors</h3>
+                <p>{{ total_doctors }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Appointments</h3>
+                <h2>{{ paid_appointments }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Patients</h3>
+                
+                <p>{{paid_appointments }}</p>
+            </div>
+
+        </div>
+
+        <!-- Appointments Section -->
+        
+
+
+
+</body>
+</html>

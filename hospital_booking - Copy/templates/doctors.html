@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Specialists | HospitalCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='doctors.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-hospital-user"></i> Hospital<span>Care</span></div>
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="nav-item">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <h1>Our Specialists</h1>
+    <p>Providing World-Class Healthcare with Expert Doctors</p>
+    <div class="underline"></div>
+</section>
+
+<div class="doctor-wrapper">
+    <div class="doctor-grid">
+
+        {% for doctor in doctors %}
+        <div class="doctor-card">
+
+            <!-- IMAGE -->
+            <div class="image-container">
+                {% if "Dentist" in doctor[2] %}
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=300&h=200&fit=crop" alt="Dentist">
+                {% elif "Psychologist" in doctor[2] %}
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=300&h=200&fit=crop" alt="Psychologist">
+                {% elif "Cardiologist" in doctor[2] %}
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=300&h=200&fit=crop" alt="Cardiologist">
+                {% else %}
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=300&h=200&fit=crop" alt="Doctor">
+                {% endif %}
+            </div>
+
+            <!-- CONTENT -->
+            <div class="card-content">
+
+                <!-- Name -->
+                <h3>{{ doctor[1] }}</h3>
+
+                <!-- Specialization -->
+                <span class="specialty-tag">{{ doctor[2] }}</span>
+
+                <!-- Experience -->
+                <p><b>Experience:</b> {{ doctor[4] }} Years</p>
+
+                <!-- Rating -->
+                <p style="color:gold; font-weight:bold;">
+                    ⭐ {{ doctor[7] }} Rating
+                </p>
+
+                <!-- Tagline -->
+                <p style="font-size:14px; color:#555;">
+                    {{ doctor[8] }}
+                </p>
+
+                <!-- Time -->
+                <div class="info-row">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>{{ doctor[3] }}</span>
+                </div>
+
+                <!-- Button -->
+                <a href="{{ url_for('book_appointment', doctor_name=doctor[1]) }}" class="book-link">
+                    Book Now
+                </a>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+</body>
+</html>

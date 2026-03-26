@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Appointments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <style>
+        /* Page Heading */
+        .page-title {
+            margin-bottom: 15px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        th {
+            background: #0f766e;
+            color: white;
+            font-weight: 500;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tr:hover {
+            background: #eef2ff;
+        }
+
+        /* Status */
+        .status-pending {
+            color: #eab308;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 6px 14px;
+            background: #14b8a6;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0f766e;
+        }
+
+        .btn-disabled {
+            background: #9ca3af;
+            pointer-events: none;
+        }
+
+        /* Highlight latest row */
+        tr:first-child {
+            background-color: #ecfdf5 !important;
+        }
+
+        /* Badge */
+        .badge-new {
+            color: green;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <h2>🩺 Doctor Panel</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/doctor_logout" class="logout-btn">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3>Doctor Panel</h3>
+
+        <ul>
+            <li><a href="/doctor_dashboard">Dashboard</a></li>
+            <li><a href="/doctor_appointments" class="active">My Appointments</a></li>
+            <li><a href="/doctor_logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+
+        <h2 class="page-title">Welcome {{ session['doctor_name'] }} 👋</h2>
+
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+                
+            </tr>
+
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ appt[1] }}</td>
+                <td>{{ appt[4] }}</td>
+                <td>{{ appt[5] }}</td>
+
+                <!-- Status -->
+                <td>
+                    {% if appt[8] == 'Completed' %}
+                        <span class="status-completed">🟢 Completed</span>
+                    {% else %}
+                        <span class="status-pending">🟡 Pending</span>
+                    {% endif %}
+                </td>
+
+                <!-- Action -->
+                <td>
+                    {% if appt[8] == 'Completed' %}
+                        <span class="btn btn-disabled">✔ Done</span>
+                    {% else %}
+                        <a href="/update_status/{{ appt[0] }}" class="btn">
+                            Mark Complete
+                        </a>
+                    {% endif %}
+                </td>
+
+                <!-- New Badge -->
+                
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </main>
+
+</div>
+
+</body>
+</html>
